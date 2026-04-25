@@ -1,0 +1,165 @@
+# ventoy-manager distro database
+# Lines are evaluated top-to-bottom; first match wins. Be specific before generic.
+#
+# Columns (TAB-separated):
+#   regex            - ERE matched against the basename (case-insensitive)
+#   display_name     - Pretty distro name; can include {ver} placeholder for the captured version group
+#   category         - One of: Linux Windows BSD MacOS Utilities Android Other
+#   class            - Ventoy menu_class value AND filename (without .png) inside the theme's icons/
+#   icon_slug        - Icon source identifier (matches an entry in data/icons.tsv)
+#
+# {ver} is replaced with capture group 1 of the regex if present. {ver2} -> group 2, etc.
+# Edition tokens (Server, Desktop, KDE, ...) get appended automatically by the normalizer using data/editions.tsv.
+#
+# === Linux: major distributions ===
+^ubuntu-server-([0-9]+\.[0-9]+).*\.iso$	Ubuntu {ver} Server	Linux	ubuntu	ubuntu
+^ubuntu-(?:mate|budgie|studio|kylin|unity)-([0-9]+\.[0-9]+).*\.iso$	Ubuntu {ver} Flavor	Linux	ubuntu	ubuntu
+^kubuntu-([0-9]+\.[0-9]+).*\.iso$	Kubuntu {ver}	Linux	kubuntu	kubuntu
+^xubuntu-([0-9]+\.[0-9]+).*\.iso$	Xubuntu {ver}	Linux	xubuntu	xubuntu
+^lubuntu-([0-9]+\.[0-9]+).*\.iso$	Lubuntu {ver}	Linux	lubuntu	lubuntu
+^ubuntu-([0-9]+\.[0-9]+).*\.iso$	Ubuntu {ver}	Linux	ubuntu	ubuntu
+^linuxmint-([0-9]+(?:\.[0-9]+)?).*\.iso$	Linux Mint {ver}	Linux	linuxmint	linuxmint
+^lmde-([0-9]+).*\.iso$	LMDE {ver}	Linux	linuxmint	linuxmint
+^debian-(?:live-)?([0-9]+\.[0-9]+).*\.iso$	Debian {ver}	Linux	debian	debian
+^debian-([0-9]+).*\.iso$	Debian {ver}	Linux	debian	debian
+^fedora-(?:workstation|server|kde|silverblue|kinoite|sericea|cosmic|onyx|budgie)-(?:live-)?[a-zA-Z0-9_-]*-([0-9]+)-.*\.iso$	Fedora {ver}	Linux	fedora	fedora
+^fedora-everything-netinst-[a-zA-Z0-9_-]*-([0-9]+)-.*\.iso$	Fedora {ver}	Linux	fedora	fedora
+^fedora.*-([0-9]+)-.*\.iso$	Fedora {ver}	Linux	fedora	fedora
+^archlinux-([0-9]{4}\.[0-9]{2})(?:\.[0-9]+)?-.*\.iso$	Arch Linux {ver}	Linux	arch	arch
+^arch.*-([0-9]{4}\.[0-9]{2}).*\.iso$	Arch Linux {ver}	Linux	arch	arch
+^archcraft-([0-9]+).*\.iso$	Archcraft {ver}	Linux	archcraft	archcraft
+^arcolinux.*-([0-9]+(?:\.[0-9]+)?).*\.iso$	ArcoLinux {ver}	Linux	arcolinux	arcolinux
+^artix-.*-([0-9]{8}).*\.iso$	Artix Linux {ver}	Linux	artix	artix
+^endeavouros[_-].*([0-9]{4}\.[0-9]{2}\.[0-9]{2}).*\.iso$	EndeavourOS {ver}	Linux	endeavouros	endeavouros
+^endeavouros.*\.iso$	EndeavourOS	Linux	endeavouros	endeavouros
+^manjaro-(?:gnome|kde|xfce|cinnamon|mate|budgie|i3|sway)-([0-9]+\.[0-9]+).*\.iso$	Manjaro {ver}	Linux	manjaro	manjaro
+^manjaro.*-([0-9]+\.[0-9]+).*\.iso$	Manjaro {ver}	Linux	manjaro	manjaro
+^garuda-.*-linux-[a-z]+-([0-9]+).*\.iso$	Garuda Linux {ver}	Linux	garuda	garuda
+^garuda.*\.iso$	Garuda Linux	Linux	garuda	garuda
+^opensuse-(?:leap|tumbleweed)-([0-9.]+).*\.iso$	openSUSE {ver}	Linux	opensuse	opensuse
+^opensuse-leap-DVD.*\.iso$	openSUSE Leap	Linux	opensuse	opensuse
+^opensuse-tumbleweed.*\.iso$	openSUSE Tumbleweed	Linux	opensuse	opensuse
+^centos-(?:stream-)?([0-9]+).*\.iso$	CentOS {ver}	Linux	centos	centos
+^almalinux-([0-9]+(?:\.[0-9]+)?)-.*\.iso$	AlmaLinux {ver}	Linux	alma	alma
+^rocky-([0-9]+(?:\.[0-9]+)?)-.*\.iso$	Rocky Linux {ver}	Linux	rocky	rocky
+^rhel-([0-9]+(?:\.[0-9]+)?)-.*\.iso$	RHEL {ver}	Linux	redhat	rhel
+^oraclelinux-(?:r|R)?([0-9]+(?:\.[0-9]+)?)-.*\.iso$	Oracle Linux {ver}	Linux	oraclelinux	oraclelinux
+^pop[-_]?os[_-]([0-9]+\.[0-9]+).*\.iso$	Pop!_OS {ver}	Linux	popos	popos
+^elementary(?:os)?-([0-9]+\.[0-9]+).*\.iso$	elementary OS {ver}	Linux	elementary	elementary
+^zorin-os-([0-9]+).*\.iso$	Zorin OS {ver}	Linux	zorin	zorin
+^kali-linux-([0-9]+\.[0-9]+[a-z]?).*\.iso$	Kali Linux {ver}	Linux	kali	kali
+^parrot.*-([0-9]+\.[0-9]+).*\.iso$	Parrot OS {ver}	Linux	parrot	parrot
+^blackarch-.*-([0-9]+\.[0-9]+\.[0-9]+).*\.iso$	BlackArch {ver}	Linux	blackarch	blackarch
+^tails-amd64-([0-9.]+)\.iso$	Tails {ver}	Linux	tails	tails
+^qubes-r([0-9]+(?:\.[0-9]+)?)-.*\.iso$	Qubes OS {ver}	Linux	qubes	qubes
+^nixos-(?:minimal|gnome|plasma|kde)-([0-9]+\.[0-9]+).*\.iso$	NixOS {ver}	Linux	nixos	nixos
+^nixos-.*-([0-9]+\.[0-9]+).*\.iso$	NixOS {ver}	Linux	nixos	nixos
+^nixos.*\.iso$	NixOS	Linux	nixos	nixos
+^void-live-.*-([0-9]{8}).*\.iso$	Void Linux {ver}	Linux	void	void
+^void.*\.iso$	Void Linux	Linux	void	void
+^slackware(?:64)?-([0-9.]+)-.*\.iso$	Slackware {ver}	Linux	slackware	slackware
+^gentoo-(?:install|livecd|admincd).*-([0-9]{8}T?[0-9]*Z?).*\.iso$	Gentoo {ver}	Linux	gentoo	gentoo
+^gentoo.*\.iso$	Gentoo	Linux	gentoo	gentoo
+^deepin-desktop-community-([0-9.]+).*\.iso$	Deepin {ver}	Linux	deepin	deepin
+^MX-([0-9.]+)_.*\.iso$	MX Linux {ver}	Linux	mx	mx
+^antiX-([0-9.]+)_.*\.iso$	antiX {ver}	Linux	antix	antix
+^Peppermint-(?:[0-9]{4}-[0-9]+-[0-9]+|[0-9]+).*\.iso$	Peppermint OS	Linux	peppermint	peppermint
+^pclinuxos.*-([0-9]+).*\.iso$	PCLinuxOS {ver}	Linux	pclinuxos	pclinuxos
+^solus-([0-9.]+)-.*\.iso$	Solus {ver}	Linux	solus	solus
+^kaos-([0-9-]+)-.*\.iso$	KaOS {ver}	Linux	kaos	kaos
+^mageia-([0-9.]+)-.*\.iso$	Mageia {ver}	Linux	mageia	mageia
+^Mandriva-(?:Linux-)?([0-9.]+).*\.iso$	Mandriva {ver}	Linux	mandriva	mandriva
+^puppy-?([0-9.]+).*\.iso$	Puppy Linux {ver}	Linux	puppy	puppy
+^bodhi-([0-9.]+).*\.iso$	Bodhi Linux {ver}	Linux	bodhi	bodhi
+^4mlinux.*-([0-9.]+).*\.iso$	4MLinux {ver}	Linux	4mlinux	4mlinux
+^alpine-(?:standard|extended|virt)-([0-9.]+)-.*\.iso$	Alpine Linux {ver}	Linux	alpine	alpine
+^alpine.*-([0-9.]+)-.*\.iso$	Alpine Linux {ver}	Linux	alpine	alpine
+^chimera-linux-.*-([0-9]{8}).*\.iso$	Chimera Linux {ver}	Linux	chimera	chimera
+^siduction-([0-9.]+)-.*\.iso$	Siduction {ver}	Linux	siduction	siduction
+^devuan_([0-9.]+)_.*\.iso$	Devuan {ver}	Linux	devuan	devuan
+^trisquel.*-([0-9.]+)\.iso$	Trisquel {ver}	Linux	trisquel	trisquel
+^bedrock-linux.*-([0-9.]+).*\.iso$	Bedrock Linux {ver}	Linux	bedrock	bedrock
+^liveslak-([0-9.]+)-.*\.iso$	LiveSlak {ver}	Linux	slackware	slackware
+^vanilla-os-([0-9.]+).*\.iso$	Vanilla OS {ver}	Linux	vanilla	vanilla
+^bluefin-.*-([0-9]+).*\.iso$	Bluefin {ver}	Linux	bluefin	bluefin
+^bazzite-.*-([0-9]+).*\.iso$	Bazzite {ver}	Linux	bazzite	bazzite
+^aurora-.*-([0-9]+).*\.iso$	Aurora {ver}	Linux	aurora	aurora
+^cachyos-.*-linux-.*-([0-9]{6}).*\.iso$	CachyOS {ver}	Linux	cachyos	cachyos
+^xero(?:linux)?-(?:freeze-)?([0-9.]+).*\.iso$	Xero Linux {ver}	Linux	xerolinux	xerolinux
+^Q4OS-([0-9.]+).*\.iso$	Q4OS {ver}	Linux	q4os	q4os
+# === Server / Hypervisor ===
+^proxmox-ve_([0-9]+\.[0-9]+).*\.iso$	Proxmox VE {ver}	Linux	proxmox	proxmox
+^pve-([0-9]+\.[0-9]+).*\.iso$	Proxmox VE {ver}	Linux	proxmox	proxmox
+^pbs-([0-9]+\.[0-9]+).*\.iso$	Proxmox Backup {ver}	Linux	proxmox	proxmox
+^pmg-([0-9]+\.[0-9]+).*\.iso$	Proxmox Mail {ver}	Linux	proxmox	proxmox
+^TrueNAS-(?:CORE-|SCALE-)?([0-9.]+).*\.iso$	TrueNAS {ver}	Linux	truenas	truenas
+^XCP-ng_([0-9.]+).*\.iso$	XCP-ng {ver}	Linux	xcpng	xcpng
+^xenserver-([0-9.]+).*\.iso$	XenServer {ver}	Linux	xen	xen
+^VMware-(?:VMvisor|ESXi)-([0-9.]+)-.*\.iso$	VMware ESXi {ver}	Linux	esxi	esxi
+^talos-amd64.*\.iso$	Talos Linux	Linux	talos	talos
+# === BSD ===
+^FreeBSD-([0-9]+\.[0-9]+).*\.iso$	FreeBSD {ver}	BSD	freebsd	freebsd
+^OpenBSD.*-([0-9.]+).*\.iso$	OpenBSD {ver}	BSD	openbsd	openbsd
+^NetBSD-([0-9.]+).*\.iso$	NetBSD {ver}	BSD	netbsd	netbsd
+^GhostBSD-([0-9.]+).*\.iso$	GhostBSD {ver}	BSD	ghostbsd	ghostbsd
+^OPNsense-([0-9.]+).*\.iso$	OPNsense {ver}	BSD	opnsense	opnsense
+^pfSense-CE-([0-9.]+).*\.iso$	pfSense {ver}	BSD	pfsense	pfsense
+# === Windows ===
+^Win10_([0-9]+H[0-9]+).*\.iso$	Windows 10 {ver}	Windows	win10	windows
+^Win11_([0-9]+H[0-9]+).*\.iso$	Windows 11 {ver}	Windows	win11	windows
+^Win_([0-9]+).*\.iso$	Windows {ver}	Windows	windows	windows
+^Windows[_ ]?10.*\.iso$	Windows 10	Windows	win10	windows
+^Windows[_ ]?11.*\.iso$	Windows 11	Windows	win11	windows
+^en[_-]windows[_-]([0-9]+).*\.iso$	Windows {ver}	Windows	windows	windows
+^Windows[_ ]?Server[_ ]?([0-9]+).*\.iso$	Windows Server {ver}	Windows	winserver	windows
+^Windows[_ ]?7.*\.iso$	Windows 7	Windows	win7	windows
+^Windows[_ ]?8.*\.iso$	Windows 8	Windows	win8	windows
+^WinPE.*\.iso$	WinPE	Windows	winpe	windows
+^Hiren.*BootCD[_ ]?PE.*\.iso$	Hiren's BootCD PE	Utilities	hirens	hirens
+# === macOS ===
+^macOS[_-]([A-Za-z]+)-?([0-9.]*).*\.iso$	macOS {ver}	MacOS	macos	macos
+^OpenCore-([0-9.]+).*\.iso$	OpenCore {ver}	MacOS	opencore	opencore
+^MacRecovery.*\.dmg$	macOS Recovery	MacOS	macos	macos
+# === Android-x86 ===
+^android-x86[_-]([0-9.]+).*\.iso$	Android-x86 {ver}	Android	android	android
+^android.*-([0-9.]+).*\.iso$	Android {ver}	Android	android	android
+^bliss-os-([0-9.]+).*\.iso$	Bliss OS {ver}	Android	bliss	android
+^prime[_-]os.*-([0-9.]+).*\.iso$	Prime OS {ver}	Android	primeos	android
+^chrome(?:flex)?os.*-([0-9]+).*\.(?:iso|bin)$	ChromeOS {ver}	Other	chromeos	chromeos
+^haiku-r([0-9]+(?:\.[0-9]+)?)-.*\.iso$	Haiku R{ver}	Other	haiku	haiku
+# === Utilities / rescue ===
+^clonezilla-live-([0-9.]+(?:-[0-9]+)?)-.*\.iso$	Clonezilla {ver}	Utilities	clonezilla	clonezilla
+^gparted-live-([0-9.]+(?:-[0-9]+)?)-.*\.iso$	GParted Live {ver}	Utilities	gparted	gparted
+^systemrescue-?([0-9.]+).*\.iso$	SystemRescue {ver}	Utilities	systemrescue	systemrescue
+^memtest86\+-([0-9.]+).*\.iso$	MemTest86+ {ver}	Utilities	memtest86	memtest86
+^memtest86-(?:usb-)?([0-9.]+).*\.iso$	MemTest86 {ver}	Utilities	memtest86	memtest86
+^Rescuezilla-([0-9.]+).*\.iso$	Rescuezilla {ver}	Utilities	rescuezilla	rescuezilla
+^supergrub2-?([0-9.]+).*\.iso$	Super Grub2 {ver}	Utilities	supergrub	supergrub
+^Boot-Repair.*\.iso$	Boot-Repair	Utilities	bootrepair	bootrepair
+^kaspersky[_-]rescue[_-]disk.*\.iso$	Kaspersky Rescue	Utilities	kaspersky	kaspersky
+^avira-rescue.*\.iso$	Avira Rescue	Utilities	avira	avira
+^bitdefender-rescue.*\.iso$	BitDefender Rescue	Utilities	bitdefender	bitdefender
+^eset[_-]?sysrescue.*\.iso$	ESET SysRescue	Utilities	eset	eset
+^trinity-rescue-kit.*-([0-9.]+).*\.iso$	Trinity Rescue Kit {ver}	Utilities	trk	trk
+^ubcd-?([0-9.]+).*\.iso$	Ultimate Boot CD {ver}	Utilities	ubcd	ubcd
+^ophcrack-vista-livecd-([0-9.]+).*\.iso$	Ophcrack Vista {ver}	Utilities	ophcrack	ophcrack
+^ophcrack-xp-livecd-([0-9.]+).*\.iso$	Ophcrack XP {ver}	Utilities	ophcrack	ophcrack
+^archiso[_-]?installer.*\.iso$	Arch Installer	Utilities	arch	arch
+^finnix-([0-9]+).*\.iso$	Finnix {ver}	Utilities	finnix	finnix
+^grml(?:96)?(?:64)?-(?:full-)?([0-9]{4}\.[0-9]{2}).*\.iso$	Grml {ver}	Utilities	grml	grml
+^slax-([0-9.]+).*\.iso$	Slax {ver}	Utilities	slax	slax
+^netboot\.xyz.*\.iso$	netboot.xyz	Utilities	netboot	netboot
+^ipxe.*\.iso$	iPXE	Utilities	ipxe	ipxe
+^pmagic-([0-9]+_[0-9]+_[0-9]+).*\.iso$	Parted Magic {ver}	Utilities	pmagic	pmagic
+^acronis.*\.iso$	Acronis	Utilities	acronis	acronis
+^macrium.*\.iso$	Macrium Reflect	Utilities	macrium	macrium
+^veeam.*\.iso$	Veeam	Utilities	veeam	veeam
+^dban-([0-9.]+).*\.iso$	DBAN {ver}	Utilities	dban	dban
+^shredos.*-([0-9]+).*\.iso$	ShredOS {ver}	Utilities	shredos	shredos
+^nwipe.*\.iso$	nwipe	Utilities	nwipe	nwipe
+^MiniTool.*\.iso$	MiniTool	Utilities	minitool	minitool
+^aomei.*\.iso$	AOMEI	Utilities	aomei	aomei
+^easeus.*\.iso$	EaseUS	Utilities	easeus	easeus
+# === Generic catchalls ===
+^.*\.iso$	{stem}	Other	linux	linux
+^.*\.(img|wim|efi|vhd|vhdx)$	{stem}	Other	linux	linux

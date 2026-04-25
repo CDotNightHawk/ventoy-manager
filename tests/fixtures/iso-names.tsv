@@ -1,0 +1,38 @@
+# Real-world ISO filenames -> expected (display_name, category, class)
+# Used by tests/test_normalize.bats.
+ubuntu-24.04.1-desktop-amd64.iso	Ubuntu 24.04 Desktop	Linux	ubuntu
+ubuntu-22.04.5-live-server-amd64.iso	Ubuntu 22.04 Server	Linux	ubuntu
+kubuntu-24.04-desktop-amd64.iso	Kubuntu 24.04 Desktop	Linux	kubuntu
+xubuntu-23.10-desktop-amd64.iso	Xubuntu 23.10 Desktop	Linux	xubuntu
+linuxmint-21.3-cinnamon-64bit.iso	Linux Mint 21.3 Cinnamon	Linux	linuxmint
+debian-12.5.0-amd64-netinst.iso	Debian 12.5 Netinst	Linux	debian
+debian-live-12.5.0-amd64-gnome.iso	Debian 12.5 GNOME	Linux	debian
+fedora-Workstation-Live-x86_64-40-1.14.iso	Fedora 40 Workstation	Linux	fedora
+fedora-KDE-Live-x86_64-40-1.14.iso	Fedora 40 KDE	Linux	fedora
+archlinux-2024.05.01-x86_64.iso	Arch Linux 2024.05	Linux	arch
+manjaro-kde-23.1.4-240406-linux66.iso	Manjaro 23.1 KDE	Linux	manjaro
+endeavouros-Galileo-Neo-2024.04.27.iso	EndeavourOS 2024.04.27	Linux	endeavouros
+opensuse-Leap-15.6-DVD-x86_64-Build-Media.iso	openSUSE 15.6 DVD	Linux	opensuse
+centos-stream-9-latest.iso	CentOS 9	Linux	centos
+almalinux-9.4-x86_64-dvd.iso	AlmaLinux 9.4 DVD	Linux	alma
+rocky-9.4-x86_64-dvd.iso	Rocky Linux 9.4 DVD	Linux	rocky
+pop-os_22.04_amd64_intel_55.iso	Pop!_OS 22.04	Linux	popos
+elementaryos-7.1-stable.20231129rc.iso	elementary OS 7.1	Linux	elementary
+zorin-os-17.1-core-64-bit.iso	Zorin OS 17 Core	Linux	zorin
+kali-linux-2024.2-installer-amd64.iso	Kali Linux 2024.2	Linux	kali
+nixos-minimal-24.05.iso	NixOS 24.05 Minimal	Linux	nixos
+nixos-gnome-24.05.iso	NixOS 24.05 GNOME	Linux	nixos
+void-live-x86_64-20240314-xfce.iso	Void Linux 20240314 Xfce	Linux	void
+proxmox-ve_8.2-1.iso	Proxmox VE 8.2	Linux	proxmox
+FreeBSD-14.0-RELEASE-amd64-disc1.iso	FreeBSD 14.0	BSD	freebsd
+OpenBSD-7.5-amd64-installer.iso	OpenBSD 7.5	BSD	openbsd
+Win11_24H2_English_x64.iso	Windows 11 24H2	Windows	win11
+Win10_22H2_English_x64.iso	Windows 10 22H2	Windows	win10
+WinPE_amd64.iso	WinPE	Windows	winpe
+Hiren_BootCD_PE_x64.iso	Hiren's BootCD PE	Utilities	hirens
+clonezilla-live-3.1.2-22-amd64.iso	Clonezilla 3.1.2-22 Live	Utilities	clonezilla
+gparted-live-1.6.0-3-amd64.iso	GParted Live 1.6.0-3 Live	Utilities	gparted
+systemrescue-11.02-amd64.iso	SystemRescue 11.02	Utilities	systemrescue
+memtest86+-7.00.iso	MemTest86+ 7.00	Utilities	memtest86
+android-x86_9.0-r2.iso	Android-x86 9.0	Android	android
+random-unknown-image.iso	random-unknown-image	Other	linux

@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install shellcheck and bats
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y shellcheck bats python3
+
+      - name: shellcheck
+        run: shellcheck ventoy-manager.sh scripts/build.sh
+
+      - name: bats
+        run: bats tests/
+
+      - name: build self-contained dist
+        run: ./scripts/build.sh
+
+      - name: smoke test bundled artifact
+        run: |
+          set -euo pipefail
+          tmpdir="$(mktemp -d)"
+          mkdir -p "$tmpdir/ventoy"
+          : >"$tmpdir/ubuntu-24.04.1-desktop-amd64.iso"
+          : >"$tmpdir/Win11_24H2_English_x64.iso"
+          cp dist/ventoy-manager.sh "$tmpdir/"
+          (cd "$tmpdir" && ./ventoy-manager.sh --skip-icons)
+          test -f "$tmpdir/Linux/ubuntu-24.04.1-desktop-amd64.iso"
+          test -f "$tmpdir/Windows/Win11_24H2_English_x64.iso"
+          test -f "$tmpdir/ventoy/ventoy.json"
+          python3 -c "
+          import json
+          d = json.load(open('$tmpdir/ventoy/ventoy.json'))
+          assert any(a['alias'] == 'Ubuntu 24.04 Desktop' for a in d['menu_alias']), d['menu_alias']
+          assert any(a['alias'] == 'Windows 11 24H2' for a in d['menu_alias']), d['menu_alias']
+          print('bundled artifact: ok')
+          "
+
+      - name: upload bundled artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ventoy-manager.sh
+          path: dist/ventoy-manager.sh
