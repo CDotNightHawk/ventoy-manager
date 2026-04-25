@@ -1,0 +1,5 @@
+dist/
+*.bak
+.cache/
+*.swp
+.DS_Store

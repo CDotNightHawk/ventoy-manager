@@ -1,0 +1,33 @@
+# Edition tokens appended to the display name when present in the filename.
+# Format: token_regex<TAB>label
+# Tokens are matched case-insensitively against the basename. Order = priority.
+desktop	Desktop
+server	Server
+workstation	Workstation
+netinst|netinstall	Netinst
+minimal	Minimal
+live	Live
+xfce	Xfce
+gnome	GNOME
+plasma|kde	KDE
+cinnamon	Cinnamon
+mate	MATE
+budgie	Budgie
+sway	Sway
+i3	i3
+lxqt	LXQt
+lxde	LXDE
+silverblue	Silverblue
+kinoite	Kinoite
+sericea	Sericea
+edu	Education
+core	Core
+dvd	DVD
+enterprise	Enterprise
+education	Education
+home	Home
+pro	Pro
+ltsc	LTSC
+arm64|aarch64	(arm64)
+i386|x86$	(i386)
+riscv64	(riscv64)
